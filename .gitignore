@@ -26,6 +26,9 @@ lerna-debug.log*
 **/.venv/
 **/venv/
 
+# Java / Maven
+**/target/
+
 # IDE / OS
 .vscode/*
 !.vscode/extensions.json
