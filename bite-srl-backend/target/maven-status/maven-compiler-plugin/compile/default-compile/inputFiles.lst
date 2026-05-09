@@ -1,0 +1,13 @@
+C:\Users\MSI\Videos\TAREA 1\bite-srl-backend\src\main\java\com\bitesrl\backend\dto\AuthRequest.java
+C:\Users\MSI\Videos\TAREA 1\bite-srl-backend\src\main\java\com\bitesrl\backend\dto\AuthResponse.java
+C:\Users\MSI\Videos\TAREA 1\bite-srl-backend\src\main\java\com\bitesrl\backend\controller\AuthController.java
+C:\Users\MSI\Videos\TAREA 1\bite-srl-backend\src\main\java\com\bitesrl\backend\repository\UsuarioRepository.java
+C:\Users\MSI\Videos\TAREA 1\bite-srl-backend\src\main\java\com\bitesrl\backend\security\JwtUtil.java
+C:\Users\MSI\Videos\TAREA 1\bite-srl-backend\src\main\java\com\bitesrl\backend\BiteSrlBackendApplication.java
+C:\Users\MSI\Videos\TAREA 1\bite-srl-backend\src\main\java\com\bitesrl\backend\dto\RegisterRequest.java
+C:\Users\MSI\Videos\TAREA 1\bite-srl-backend\src\main\java\com\bitesrl\backend\model\Rol.java
+C:\Users\MSI\Videos\TAREA 1\bite-srl-backend\src\main\java\com\bitesrl\backend\model\Usuario.java
+C:\Users\MSI\Videos\TAREA 1\bite-srl-backend\src\main\java\com\bitesrl\backend\security\SecurityConfig.java
+C:\Users\MSI\Videos\TAREA 1\bite-srl-backend\src\main\java\com\bitesrl\backend\security\CorsConfig.java
+C:\Users\MSI\Videos\TAREA 1\bite-srl-backend\src\main\java\com\bitesrl\backend\security\CustomUserDetailsService.java
+C:\Users\MSI\Videos\TAREA 1\bite-srl-backend\src\main\java\com\bitesrl\backend\security\JwtAuthenticationFilter.java
