@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { UserPlus, Mail, Lock, User, Briefcase } from 'lucide-react';
+import authService from '../services/authService';
 
 export default function Register() {
   const [formData, setFormData] = useState({
-    nombreCompleto: '',
-    correo: '',
+    nombre: '',
+    email: '',
     password: '',
     rol: 'CLIENTE' // Default
   });
@@ -25,16 +26,7 @@ export default function Register() {
     setSuccess('');
 
     try {
-      const response = await fetch('http://localhost:8080/api/auth/register', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData)
-      });
-
-      if (!response.ok) {
-        const errorData = await response.json();
-        throw new Error(errorData.message || 'Error al registrar el usuario');
-      }
+      await authService.register(formData);
 
       setSuccess('Usuario registrado exitosamente. Redirigiendo al login...');
       setTimeout(() => {
@@ -76,11 +68,11 @@ export default function Register() {
                 </div>
                 <input
                   type="text"
-                  name="nombreCompleto"
+                  name="nombre"
                   required
                   className="block w-full pl-10 pr-3 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none transition-all bg-slate-50 focus:bg-white"
                   placeholder="Juan Pérez"
-                  value={formData.nombreCompleto}
+                  value={formData.nombre}
                   onChange={handleChange}
                 />
               </div>
@@ -94,11 +86,11 @@ export default function Register() {
                 </div>
                 <input
                   type="email"
-                  name="correo"
+                  name="email"
                   required
                   className="block w-full pl-10 pr-3 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none transition-all bg-slate-50 focus:bg-white"
                   placeholder="ejemplo@bitesrl.com"
-                  value={formData.correo}
+                  value={formData.email}
                   onChange={handleChange}
                 />
               </div>

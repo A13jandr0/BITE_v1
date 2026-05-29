@@ -5,8 +5,8 @@ import lombok.Data;
 
 @Data
 public class RegisterRequest {
-    private String nombreCompleto;
-    private String correo;
+    private String nombre;
+    private String email;
     private String password;
     private Rol rol;
 }

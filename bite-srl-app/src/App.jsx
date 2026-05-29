@@ -6,6 +6,8 @@ import Login from './pages/Login';
 import Register from './pages/Register';
 import Dashboard from './pages/Dashboard';
 import Taller from './pages/Taller';
+import Inventory from './pages/Inventory';
+import Tracking from './pages/Tracking';
 
 function App() {
   return (
@@ -23,6 +25,8 @@ function App() {
             
             <Route path="dashboard" element={<Dashboard />} />
             <Route path="taller" element={<Taller />} />
+            <Route path="inventario" element={<Inventory />} />
+            <Route path="encomiendas" element={<Tracking />} />
             
             {/* Catch-all - Si la ruta no existe, redirigir al inicio correspondiente según el rol */}
             <Route path="*" element={<Navigate to="/" replace />} />

@@ -2,18 +2,12 @@ package com.bitesrl.backend.controller;
 
 import com.bitesrl.backend.dto.AuthRequest;
 import com.bitesrl.backend.dto.AuthResponse;
-import com.bitesrl.backend.model.Usuario;
-import com.bitesrl.backend.repository.UsuarioRepository;
-import com.bitesrl.backend.security.CustomUserDetailsService;
-import com.bitesrl.backend.security.JwtUtil;
+import com.bitesrl.backend.dto.RegisterRequest;
+import com.bitesrl.backend.service.AuthService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.authentication.AuthenticationManager;
-import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
-import org.springframework.security.core.userdetails.UserDetails;
-import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
-import com.bitesrl.backend.dto.RegisterRequest;
+
 import java.util.Map;
 
 @RestController
@@ -21,43 +15,25 @@ import java.util.Map;
 @RequiredArgsConstructor
 public class AuthController {
 
-    private final AuthenticationManager authenticationManager;
-    private final CustomUserDetailsService userDetailsService;
-    private final JwtUtil jwtUtil;
-    private final UsuarioRepository usuarioRepository;
-    private final PasswordEncoder passwordEncoder;
+    private final AuthService authService;
 
     @PostMapping("/login")
-    public ResponseEntity<?> createAuthenticationToken(@RequestBody AuthRequest authRequest) throws Exception {
+    public ResponseEntity<?> createAuthenticationToken(@RequestBody AuthRequest authRequest) {
         try {
-            authenticationManager.authenticate(
-                    new UsernamePasswordAuthenticationToken(authRequest.getCorreo(), authRequest.getPassword())
-            );
+            AuthResponse response = authService.login(authRequest);
+            return ResponseEntity.ok(response);
         } catch (Exception e) {
-            throw new Exception("Incorrect username or password", e);
+            return ResponseEntity.status(401).body(Map.of("message", e.getMessage()));
         }
-
-        final UserDetails userDetails = userDetailsService.loadUserByUsername(authRequest.getCorreo());
-        final String jwt = jwtUtil.generateToken(userDetails);
-        
-        Usuario usuario = usuarioRepository.findByCorreo(authRequest.getCorreo()).orElseThrow();
-
-        return ResponseEntity.ok(new AuthResponse(jwt, usuario.getRol().name()));
     }
 
     @PostMapping("/register")
     public ResponseEntity<?> registerUser(@RequestBody RegisterRequest registerRequest) {
-        if (usuarioRepository.findByCorreo(registerRequest.getCorreo()).isPresent()) {
-            return ResponseEntity.badRequest().body(Map.of("message", "El correo ya está registrado"));
+        try {
+            Map<String, String> response = authService.register(registerRequest);
+            return ResponseEntity.ok(response);
+        } catch (RuntimeException e) {
+            return ResponseEntity.badRequest().body(Map.of("message", e.getMessage()));
         }
-        
-        Usuario nuevoUsuario = new Usuario();
-        nuevoUsuario.setNombreCompleto(registerRequest.getNombreCompleto());
-        nuevoUsuario.setCorreo(registerRequest.getCorreo());
-        nuevoUsuario.setPassword(passwordEncoder.encode(registerRequest.getPassword()));
-        nuevoUsuario.setRol(registerRequest.getRol());
-        
-        usuarioRepository.save(nuevoUsuario);
-        return ResponseEntity.ok(Map.of("message", "Usuario registrado exitosamente"));
     }
 }

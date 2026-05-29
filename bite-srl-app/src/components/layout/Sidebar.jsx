@@ -1,6 +1,6 @@
 import React from 'react';
 import { useAuth } from '../../context/AuthContext';
-import { LayoutDashboard, Wrench, LogOut } from 'lucide-react';
+import { LayoutDashboard, Wrench, LogOut, Package, Truck } from 'lucide-react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
 export default function Sidebar() {
@@ -46,6 +46,30 @@ export default function Sidebar() {
           >
             <Wrench className="mr-3 h-5 w-5" />
             Taller Kanban
+          </button>
+        )}
+
+        {(role === 'ADMINISTRADOR' || role === 'VENDEDOR' || role === 'TECNICO') && (
+          <button 
+            onClick={() => navigate('/inventario')}
+            className={`w-full flex items-center px-4 py-3 text-sm font-medium rounded-xl transition-colors ${
+              location.pathname === '/inventario' ? 'bg-blue-600 text-white' : 'text-slate-300 hover:bg-slate-800 hover:text-white'
+            }`}
+          >
+            <Package className="mr-3 h-5 w-5" />
+            Catálogo de Repuestos
+          </button>
+        )}
+
+        {(role === 'ADMINISTRADOR' || role === 'VENDEDOR') && (
+          <button 
+            onClick={() => navigate('/encomiendas')}
+            className={`w-full flex items-center px-4 py-3 text-sm font-medium rounded-xl transition-colors ${
+              location.pathname === '/encomiendas' ? 'bg-blue-600 text-white' : 'text-slate-300 hover:bg-slate-800 hover:text-white'
+            }`}
+          >
+            <Truck className="mr-3 h-5 w-5" />
+            Control de Encomiendas
           </button>
         )}
       </nav>
